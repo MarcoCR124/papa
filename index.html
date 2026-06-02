@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Personalidad: ¿Cuál es tu Yo Animal de Pampa Hermosa?</title>
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #40916c;
+            --accent: #d8f3dc;
+            --text: #1b4332;
+            --bg: #f4f9f4;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(27, 67, 50, 0.15);
+            overflow: hidden;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #555;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .card {
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .options-list {
+            list-style: none;
+        }
+
+        .option-item {
+            background: #fcfdfc;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 15px;
+        }
+
+        .option-item:hover {
+            background-color: var(--accent);
+            border-color: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .result-container {
+            text-align: center;
+        }
+
+        .result-animal {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+            line-height: 1.3;
+        }
+
+        .result-img-box {
+            width: 100%;
+            max-height: 320px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .result-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .result-desc {
+            font-size: 16px;
+            text-align: justify;
+            margin-bottom: 25px;
+            color: #333;
+            background: #f9fff9;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .intro-text {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: #444;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Tu Espíritu de Pampa Hermosa</h1>
+        <p>Santuario Nacional de Perú — Un refugio único de biodiversidad</p>
+    </div>
+
+    <div id="intro-card" class="card active">
+        <p class="intro-text">
+            Los densos bosques de neblina de <strong>Pampa Hermosa</strong> (Junín) albergan criaturas asombrosas que personifican distintas fortalezas, temperamentos y formas de ver la vida.<br><br>
+            Responde estas preguntas basadas en tus cualidades del día a día y descubre qué espectacular animal nativo del santuario representa fielmente tu "Yo Espiritual".
+        </p>
+        <div style="text-align: center;">
+            <button class="btn" onclick="startTest()">Comenzar el Test</button>
+        </div>
+    </div>
+
+    <div id="quiz-card" class="card">
+        <div class="progress-bar">
+            <div id="progress" class="progress"></div>
+        </div>
+        <div id="question-text" class="question-text">Pregunta</div>
+        <ul id="options-list" class="options-list">
+        </ul>
+    </div>
+
+    <div id="result-card" class="card result-container">
+        <p style="font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: #666;">Tu Yo Animal Es...</p>
+        <div id="result-animal" class="result-animal">Animal</div>
+        <div class="result-img-box">
+            <img id="result-img" src="" alt="Animal de Pampa Hermosa">
+        </div>
+        <div id="result-desc" class="result-desc">Descripción</div>
+        <button class="btn" onclick="restartTest()">Repetir Test</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            text: "¿Cuál es tu actitud principal cuando te enfrentas a un gran problema o crisis?",
+            options: [
+                { text: "Mantengo la calma, busco un espacio a solas y confío en mi propia fuerza para resolverlo.", animal: "oso" },
+                { text: "Me reúno inmediatamente con mis amigos o equipo para resolverlo juntos de manera activa.", animal: "mono" },
+                { text: "Intento destacar, busco soluciones creativeas que llamen la atención y contagien entusiasmo.", animal: "tunqui" },
+                { text: "Prefiero pasar desapercibido, actuar con paciencia y prudencia sin hacer mucho ruido.", animal: "pacarana" },
+                { text: "Analizo la situación con optimismo, adaptándome rápido y aportando un toque alegre.", animal: "tucaneta" }
+            ]
+        },
+        {
+            text: "En tu grupo social, familiar o ambiente de trabajo, tú sueles destacar por ser...",
+            options: [
+                { text: "El pilar protector, alguien independiente y de pocas pero firmes palabras.", animal: "oso" },
+                { text: "El comunicativo y líder social, que siempre integra y conecta a todos.", animal: "mono" },
+                { text: "El apasionado, que ama llamar la atención con su estilo o sus talentos.", animal: "tunqui" },
+                { text: "El reservado, pacífico y excelente observador que evita los conflictos.", animal: "pacarana" },
+                { text: "El dinámico y curioso, que siempre está buscando aprender algo nuevo con buena vibra.", animal: "tucaneta" }
+            ]
+        },
+        {
+            text: "¿Cómo prefieres pasar tu fin de semana o tu tiempo libre ideal?",
+            options: [
+                { text: "Haciendo una caminata en la naturaleza, disfrutando del silencio o de mi propio espacio.", animal: "oso" },
+                { text: "En una reunión familiar, saliendo con amigos o haciendo actividades comunitarias.", animal: "mono" },
+                { text: "Asistiendo a eventos sociales, culturales o lugares donde pueda lucirme y disfrutar.", animal: "tunqui" },
+                { text: "Descansando en casa, disfrutando de una buena comida de forma tranquila y sin prisas.", animal: "pacarana" },
+                { text: "Viajando, explorando rincones nuevos y tomando fotos llenas de color.", animal: "tucaneta" }
+            ]
+        },
+        {
+            text: "Si fueras a construir o diseñar tu hogar ideal, ¿qué característica sería innegociable?",
+            options: [
+                { text: "Un espacio amplio, rústico, rodeado de árboles y alejado del bullicio.", animal: "oso" },
+                { text: "Un complejo compartido con mis seres queridos, donde estemos siempre cerca.", animal: "mono" },
+                { text: "Un lugar con un diseño espectacular, colores vivos o un balcón llamativo.", animal: "tunqui" },
+                { text: "Una casa sumamente acogedora, sólida, segura y perfecta para la máxima privacidad.", animal: "pacarana" },
+                { text: "Un lugar luminoso, lleno de plantas exóticas, ventanas grandes y muy refrescante.", animal: "tucaneta" }
+            ]
+        },
+        {
+            text: "Cuando tienes que expresar tus emociones o sentimientos hacia alguien...",
+            options: [
+                { text: "Soy reservado; demuestro mi afecto con acciones de protección y lealtad.", animal: "oso" },
+                { text: "Soy sumamente afectuoso, expresivo; me encanta el contacto físico y los abrazos.", animal: "mono" },
+                { text: "Hago un gran despliegue, soy detallista y busco cautivar por completo a la otra persona.", animal: "tunqui" },
+                { text: "Muestro un afecto calmado, hogareño y transmito una profunda paz.", animal: "pacarana" },
+                { text: "Soy juguetón/a, carismático/a y alegro el día de los demás con humor y ligereza.", animal: "tucaneta" }
+            ]
+        }
+    ];
+
+    const animalsData = {
+        oso: {
+            name: "Oso de Anteojos (Oso Andino)",
+            scientific: "Tremarctos ornatus",
+            image: "https://upload.wikimedia.org/wikipedia/commons/0/04/2017-09-24_AT_Wien_13_Hietzing%2C_Tiergarten_Sch%C3%B6nbrunn%2C_Tremarctos_ornatus_%2832669305008%29.jpg",
+            description: "Eres una persona observadora, protectora y sumamente resiliente. Prefieres la tranquilidad de tu propio espacio, pero cuando te propones una meta, derribas cualquier obstáculo con paciencia y una fuerza admirable.",
+            habitat: "Santuario Nacional Pampa Hermosa - Bosques montanos y zonas de neblina."
+        },
+        mono: {
+            name: "Mono Choro de Cola Amarilla",
+            scientific: "Lagothrix flavicauda",
+            image: "https://yunkawasiperu.org/wp-content/uploads/2023/04/1.-Mono-choro-de-cola-amarilla-Wilhelm-1-scaled.jpg",
+            description: "Irradias carisma, energía y un fuerte sentido de comunidad. Te encanta trabajar en equipo, proteger a los tuyos y explorar nuevas ideas. Tu espíritu libre e inquieto contagia alegría a quienes te rodean.",
+            habitat: "Santuario Nacional Pampa Hermosa - Dosel de los bosques de neblina alta."
+        },
+        tunqui: {
+            name: "Tunqui (Gallito de las Rocas)",
+            scientific: "Rupicola peruvianus",
+            image: "https://upload.wikimedia.org/wikipedia/commons/3/31/Andean_Cock_of_the_Rock%2C_Rupicola_peruviana_2.jpg",
+            description: "Destacas por tu creatividad, expresividad y una personalidad vibrante que jamás pasa desapercibida. No temes mostrarte tal como eres, valoras la belleza, el arte y dejas una huella profunda en cada lugar que visitas.",
+            habitat: "Santuario Nacional Pampa Hermosa - Cañones rocosos y áreas densas del bosque bajo."
+        },
+        pacarana: {
+            name: "Pacarana",
+            scientific: "Dynomys branickii",
+            image: "https://leyendas.gob.pe/wp-content/uploads/2021/06/Pacarana.jpg",
+            description: "Destacas por tu naturaleza pacífica, analítica y un ritmo de vida calmado pero seguro. Prefieres la estabilidad, actúas con sabiduría y posees una curiosidad noble que te hace apreciar los pequeños detalles de la vida.",
+            habitat: "Santuario Nacional Pampa Hermosa - Zonas boscosas protegidas y terrenos escarpados."
+        },
+        tucaneta: {
+            name: "Tucaneta Esmeralda",
+            scientific: "Aulacorhynchus prasinus",
+            image: "https://upload.wikimedia.org/wikipedia/commons/a/aa/Aulacorhynchus_prasinus_-perching_on_branch-8a.jpg",
+            description: "Eres una persona perspicaz, elegante y con una gran agilidad mental para adaptarte a los cambios. Tienes una perspectiva única del mundo, una comunicación asertiva y una gracia natural en todo lo que haces.",
+            habitat: "Santuario Nacional Pampa Hermosa - Copas de los árboles de bosques húmedos."
+        }
+    };
+
+    let currentQuestionIndex = 0;
+    let scores = { oso: 0, mono: 0, tunqui: 0, pacarana: 0, tucaneta: 0 };
+
+    function startTest() {
+        document.getElementById('intro-card').classList.remove('active');
+        document.getElementById('quiz-card').classList.add('active');
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = questions[currentQuestionIndex];
+        document.getElementById('question-text').innerText = q.text;
+        
+        const progressPercent = (currentQuestionIndex / questions.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + '%';
+
+        const list = document.getElementById('options-list');
+        list.innerHTML = '';
+
+        q.options.forEach(opt => {
+            const li = document.createElement('li');
+            li.className = 'option-item';
+            li.innerText = opt.text;
+            li.onclick = () => selectOption(opt.animal);
+            list.appendChild(li);
+        });
+    }
+
+    function selectOption(animalKey) {
+        scores[animalKey]++;
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById('quiz-card').classList.remove('active');
+        document.getElementById('result-card').classList.add('active');
+
+        let maxScore = -1;
+        let winningAnimal = 'oso';
+        
+        for (const key in scores) {
+            if (scores[key] > maxScore) {
+                maxScore = scores[key];
+                winningAnimal = key;
+            }
+        }
+
+        const data = animalsData[winningAnimal];
+        
+        // Muestra el nombre común y añade el científico en formato itálica y menor tamaño
+        document.getElementById('result-animal').innerHTML = `${data.name} <br><span style="font-style: italic; font-size: 16px; color: #555; font-weight: normal;">(${data.scientific})</span>`;
+        
+        // Estructura el cuadro de texto para mostrar tanto la descripción como el hábitat
+        document.getElementById('result-desc').innerHTML = `<strong>Tu Personalidad:</strong> ${data.description}<br><br><strong>Hábitat en Pampa Hermosa:</strong> ${data.habitat}`;
+        
+        // Asigna la propiedad correcta (.image) al atributo src de la imagen
+        document.getElementById('result-img').src = data.image;
+    }
+
+    function restartTest() {
+        currentQuestionIndex = 0;
+        scores = { oso: 0, mono: 0, tunqui: 0, pacarana: 0, tucaneta: 0 };
+        document.getElementById('result-card').classList.remove('active');
+        document.getElementById('intro-card').classList.add('active');
+    }
+</script>
+
+</body>
+</html>
